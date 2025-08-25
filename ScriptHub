@@ -1,0 +1,106 @@
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "GaG_Hub"
+
+-- ========= MAIN HUB =========
+local mainFrame = Instance.new("Frame", gui)
+mainFrame.Size = UDim2.new(0, 320, 0, 380)
+mainFrame.Position = UDim2.new(0.5, -160, 0.5, -190)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Visible = true
+
+local uicorner = Instance.new("UICorner", mainFrame)
+uicorner.CornerRadius = UDim.new(0, 12)
+
+local title = Instance.new("TextLabel", mainFrame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "🌱 GaG Hub"
+title.TextColor3 = Color3.fromRGB(0, 255, 0)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+
+-- ========= LOADING SCREEN =========
+local loadingFrame = Instance.new("Frame", gui)
+loadingFrame.Size = UDim2.new(1, 0, 1, 0)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+loadingFrame.Visible = false
+
+local loadingLabel = Instance.new("TextLabel", loadingFrame)
+loadingLabel.Size = UDim2.new(1, 0, 1, 0)
+loadingLabel.BackgroundTransparency = 1
+loadingLabel.Text = "Loading... 0%"
+loadingLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+loadingLabel.Font = Enum.Font.GothamBold
+loadingLabel.TextSize = 28
+
+-- ========= WARNING POPUP =========
+local warningFrame = Instance.new("Frame", gui)
+warningFrame.Size = UDim2.new(0, 350, 0, 200)
+warningFrame.Position = UDim2.new(0.5, -175, 0.5, -100)
+warningFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+warningFrame.Visible = false
+
+local wc = Instance.new("UICorner", warningFrame)
+wc.CornerRadius = UDim.new(0, 10)
+
+local warningTitle = Instance.new("TextLabel", warningFrame)
+warningTitle.Size = UDim2.new(1, 0, 0, 50)
+warningTitle.BackgroundTransparency = 1
+warningTitle.Text = "⚠️ Turn off all on Delta settings ⚠️"
+warningTitle.TextColor3 = Color3.fromRGB(255, 50, 50)
+warningTitle.Font = Enum.Font.GothamBold
+warningTitle.TextSize = 18
+
+local warningText = Instance.new("TextLabel", warningFrame)
+warningText.Size = UDim2.new(1, -20, 0, 100)
+warningText.Position = UDim2.new(0, 10, 0.25, 0)
+warningText.BackgroundTransparency = 1
+warningText.Text = "1. Disable Anti-AFK\n2. Disable Verify Teleport\n3. Disable Anti-Scam\n\nAfter disabling, press OK to continue."
+warningText.TextColor3 = Color3.fromRGB(220, 220, 220)
+warningText.Font = Enum.Font.Gotham
+warningText.TextSize = 14
+warningText.TextWrapped = true
+warningText.TextXAlignment = Enum.TextXAlignment.Left
+warningText.TextYAlignment = Enum.TextYAlignment.Top
+
+local okBtn = Instance.new("TextButton", warningFrame)
+okBtn.Size = UDim2.new(0.5, 0, 0, 40)
+okBtn.Position = UDim2.new(0.25, 0, 0.75, 0)
+okBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+okBtn.Text = "Okay, I Understand"
+okBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+okBtn.Font = Enum.Font.GothamBold
+okBtn.TextSize = 16
+
+-- ========= LOOP SYSTEM =========
+local function startLoop()
+	mainFrame.Visible = true
+	loadingFrame.Visible = false
+	warningFrame.Visible = false
+
+	-- Stay in main hub for few seconds
+	task.wait(3)
+
+	-- Show fake loading
+	mainFrame.Visible = false
+	loadingFrame.Visible = true
+	for i = 0, 100, 1 do
+		loadingLabel.Text = "Loading... " .. i .. "%"
+		task.wait(math.random(3,6)) -- bawat step tatagal ng 3–6 seconds
+	end
+
+	-- Show warning
+	loadingFrame.Visible = false
+	warningFrame.Visible = true
+end
+
+-- Button returns to loop
+okBtn.MouseButton1Click:Connect(function()
+	startLoop()
+end)
+
+-- Start first loop
+startLoop()
